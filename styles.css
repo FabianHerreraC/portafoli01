@@ -1,0 +1,494 @@
+@font-face {
+  font-family: "Helvena";
+  src: url("Helvena-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Helvena";
+  src: url("Helvena-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #292929;
+  --fg: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvena", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ----- Home: maqueta editorial ----- */
+.intro {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  perspective: 1000px;
+  text-transform: uppercase;
+}
+
+/* Cada fragmento numerado se posiciona de forma absoluta */
+.frag {
+  position: absolute;
+  font-weight: 500;
+  font-size: clamp(1rem, 2.55vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.frag__num {
+  display: inline-block;
+  font-size: 0.42em;
+  vertical-align: super;
+  margin-right: 0.5em;
+  letter-spacing: 0;
+}
+
+/* Posiciones aproximadas a la imagen de referencia */
+.frag--1a { top: 9.5vh;  left: 3.6vw;  width: 34vw; }
+.frag--1b { top: 19.2vh; left: 16.8vw; width: 34vw; }
+.frag--2  { top: 33vh;   left: 33vw;   width: 36vw; text-align: justify; }
+.frag--3  { top: 52vh;   left: 11.5vw; width: 84vw; }
+.frag--6  { top: 66vh;   left: 51vw;   width: 35vw; }
+
+/* Marcadores sueltos 4. y 5. */
+.marker {
+  position: absolute;
+  font-size: clamp(0.6rem, 1.1vw, 1rem);
+  font-weight: 500;
+}
+.marker--4 { top: 52vh; right: 5.5vw; }
+.marker--5 { top: 66vh; left: 11.5vw; }
+
+/* Contenedor arriba a la derecha: switch + contador */
+.topright {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.9rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.brand {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.9rem;
+  z-index: 10;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.counter {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Switch de idioma */
+.lang-switch {
+  padding: 0.3rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--fg);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.lang-switch:hover {
+  opacity: 0.75;
+}
+
+/* Etiqueta vertical a la izquierda */
+.sidelabel {
+  position: fixed;
+  left: 0.55rem;
+  bottom: 8vh;
+  z-index: 10;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* Cada palabra se mantiene entera (no se corta entre renglones) */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Cada letra es una "tablilla" del tablero */
+.char {
+  display: inline-block;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.char.flap {
+  animation: flap 150ms ease-in-out;
+}
+
+/* Modo menú: todo en blanco y Helvena Medium; las palabras del menú son clicables */
+.char.zero {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.char.menu-letter {
+  color: var(--bg);
+  background: var(--fg);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.char.menu-letter.is-hover {
+  opacity: 0.8;
+}
+
+@keyframes flap {
+  0% {
+    transform: rotateX(90deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* ----- Secciones ----- */
+.section {
+  min-height: 100vh;
+  width: 100%;
+  padding: clamp(1rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section__title {
+  font-weight: 700;
+  font-size: clamp(2rem, 8vw, 6rem);
+  letter-spacing: -0.02em;
+}
+
+/* ----- Trabajo: tarjeta blanca flotante + galería lateral ----- */
+.section--work {
+  position: relative;
+  display: block;
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  text-transform: uppercase;
+}
+
+/* Bloque de título + párrafo descriptivo, arriba a la izquierda */
+.work__info {
+  position: absolute;
+  top: 11vh;
+  left: 13.5vw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+  width: 16vw;
+  min-width: 150px;
+}
+
+/* Título vertical (tipografía reducida al 50%) */
+.work__vert {
+  max-height: 34vh;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 500;
+  font-size: clamp(0.5rem, 1vw, 1rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+/* Flechas ↑ ↓ a la izquierda: ruleta de proyectos */
+.work__projnav {
+  position: absolute;
+  left: 3.2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Flecha pequeña genérica */
+.work__narrow {
+  width: clamp(26px, 2.4vw, 40px);
+  padding: 0;
+  color: var(--fg);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.work__narrow svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.work__narrow:hover {
+  opacity: 0.75;
+}
+
+.work__projnav .work__narrow:first-child:hover {
+  transform: translateY(-3px);
+}
+
+.work__projnav .work__narrow:last-child:hover {
+  transform: translateY(3px);
+}
+
+/* Flecha → a la derecha: cambia imágenes dentro del proyecto */
+.work__imgbtn {
+  position: absolute;
+  right: 3.2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+}
+
+.work__imgbtn:hover {
+  transform: translateY(-50%) translateX(3px);
+}
+
+/* Número de proyecto: abajo a la derecha, a la altura del 2026 */
+.work__num {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 8vh;
+  font-size: clamp(0.6rem, 1.1vw, 1rem);
+  font-weight: 500;
+}
+
+/* Párrafo descriptivo: inicia justo debajo del título */
+.work__caption {
+  text-transform: none;
+  text-align: left;
+  font-weight: 500;
+  font-size: clamp(0.75rem, 0.95vw, 1rem);
+  line-height: 1.18;
+}
+
+.work__link {
+  color: var(--fg);
+  text-underline-offset: 0.15em;
+}
+
+.work__link:hover {
+  opacity: 0.7;
+}
+
+/* Tarjeta blanca flotante (marco de la galería) */
+.work__frame {
+  position: absolute;
+  top: 12vh;
+  bottom: 8vh;
+  left: 22vw;
+  right: 22vw;
+  background: transparent;
+  overflow: hidden;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* Riel horizontal de proyectos */
+.work__track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.work__slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.work__slide--blank {
+  background: #ffffff;
+}
+
+.work__slide img,
+.work__slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ----- Acerca ----- */
+.section--about {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem;
+}
+
+.section--about .section__title {
+  font-weight: 500;
+  font-size: clamp(3rem, 10vw, 8rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.about__body {
+  max-width: 62ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.about__text {
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  line-height: 1.35;
+}
+
+.about__bio {
+  font-weight: 500;
+  font-size: clamp(0.8rem, 1vw, 1rem);
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.about__bio a {
+  color: var(--fg);
+  text-underline-offset: 0.15em;
+}
+
+.about__bio a:hover {
+  opacity: 0.7;
+}
+
+/* ----- Footer del Acerca ----- */
+.footer {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.footer__logo {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.footer__links {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.footer__links a {
+  color: var(--fg);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.footer__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ----- Responsive: sección Trabajo en pantallas angostas ----- */
+@media (max-width: 700px) {
+  /* Imágenes arriba, centradas */
+  .work__frame {
+    top: 8vh;
+    bottom: 38vh;
+    left: 6vw;
+    right: 6vw;
+  }
+
+  /* Bloque de texto debajo de las imágenes, solapándose un poco con ellas */
+  .work__info {
+    top: 54vh;
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    min-width: 0;
+    max-height: 38vh;
+    overflow-y: auto;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  /* El título sigue girado (vertical), encima/al inicio del párrafo */
+  .work__vert {
+    max-height: 34vh;
+    flex-shrink: 0;
+  }
+
+  .work__caption {
+    font-size: 0.8rem;
+  }
+
+  /* Flechas de proyectos e imágenes a los lados de las imágenes */
+  .work__projnav {
+    left: 1.5vw;
+    top: 30vh;
+    transform: none;
+    gap: 1rem;
+  }
+
+  .work__imgbtn {
+    right: 1.5vw;
+    top: 30vh;
+    transform: none;
+  }
+
+  .work__imgbtn:hover {
+    transform: translateX(3px);
+  }
+}

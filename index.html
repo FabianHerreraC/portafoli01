@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio</title>
+  <link rel="stylesheet" href="styles.css?v=19" />
+</head>
+<body>
+  <span class="brand">Fabian Herrera</span>
+
+  <div class="topright">
+    <button class="lang-switch" id="langSwitch" type="button" aria-label="Cambiar idioma / Switch language">EN</button>
+    <span class="counter" id="counter" title="Visitas">0001</span>
+  </div>
+
+  <span class="sidelabel">2026</span>
+
+  <section class="intro" id="intro">
+    <!-- Los fragmentos numerados se generan en script.js -->
+    <span class="marker marker--4">4.</span>
+    <span class="marker marker--5">5.</span>
+  </section>
+
+  <main>
+    <section class="section section--work" id="trabajo">
+      <div class="work__info">
+        <p class="work__vert" id="workTitle"></p>
+        <p class="work__caption" id="workCaption"></p>
+      </div>
+
+      <div class="work__projnav">
+        <button class="work__narrow" id="prevProj" type="button" aria-label="Proyecto anterior">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="10,25 20,13 30,25" />
+          </svg>
+        </button>
+        <button class="work__narrow" id="nextProj" type="button" aria-label="Proyecto siguiente">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="10,15 20,27 30,15" />
+          </svg>
+        </button>
+      </div>
+
+      <span class="work__num" id="workNum">1.</span>
+
+      <div class="work__frame">
+        <div class="work__track" id="workTrack"></div>
+      </div>
+
+      <button class="work__narrow work__imgbtn" id="nextImg" type="button" aria-label="Siguiente imagen">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"
+             stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15,10 27,20 15,30" />
+        </svg>
+      </button>
+    </section>
+
+    <section class="section section--about" id="acerca">
+      <h2 class="section__title" id="aboutTitle">Acerca</h2>
+      <div class="about__body">
+        <p class="about__text" id="aboutText"></p>
+        <p class="about__bio" id="aboutBio"></p>
+      </div>
+
+      <footer class="footer">
+        <span class="footer__logo">Fabian Herrera</span>
+        <nav class="footer__links">
+          <a href="https://www.instagram.com/fabianh3d?igsh=YjNvM2QybHk4ZGhi" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/fabian-herrera-4253654a/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
